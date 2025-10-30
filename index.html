@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Reclusos y Relaciones</title>
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</head>
+<body>
+    <h1>Diagrama de Entidad-Relación: Reclusos y Relaciones</h1>
+    <div class="mermaid">
+        erDiagram
+            RECLUSOS {
+                int id PK
+                string nombre
+                string apellidos
+                date fecha_nacimiento
+                string genero
+                date fecha_ingreso
+                string estado
+            }
+            ANTECEDENTES {
+                int id PK
+                int id_recluso FK
+                string descripcion
+                date fecha_antecedente
+            }
+            USUARIOS {
+                int id PK
+                string username
+                string password
+                string nombre_completo
+                string email
+                timestamp fecha_registro
+            }
+            VISITAS {
+                int id PK
+                int id_recluso FK
+                int id_usuario FK
+                timestamp fecha_visita
+                string descripcion
+            }
+            EMPLEOS {
+                int id PK
+                int id_recluso FK
+                string nombre_empleo
+                date fecha_inicio
+                date fecha_fin
+            }
+            ALERTAS {
+                int id PK
+                int id_recluso FK
+                string tipo_alerta
+                string descripcion
+                timestamp fecha_alerta
+            }
+            EXPEDIENTES {
+                int id PK
+                int id_recluso FK
+                string numero_expediente
+                date fecha_inicio
+                date fecha_cierre
+                string estado_expediente
+            }
+            PENALES {
+                int id PK
+                int id_recluso FK
+                string tipo_penal
+                string descripcion
+                date fecha_sentencia
+            }
+
+            RECLUSOS ||--o| ANTECEDENTES : "tiene"
+            RECLUSOS ||--o| VISITAS : "recibe"
+            RECLUSOS ||--o| EMPLEOS : "tiene"
+            RECLUSOS ||--o| ALERTAS : "recibe"
+            RECLUSOS ||--o| EXPEDIENTES : "tiene"
+            RECLUSOS ||--o| PENALES : "tiene"
+            USUARIOS ||--o| VISITAS : "realiza"
+    </div>
+</body>
+</html>
